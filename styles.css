@@ -1,0 +1,416 @@
+/* Variables CSS */
+:root {
+    --color-primary: #3498db;
+    --color-agregar: #27ae60;
+    --color-restar: #e74c3c;
+    --color-ingreso: #27ae60;
+    --color-gasto: #e74c3c;
+    --color-background: #ecf0f1;
+    --color-card: #ffffff;
+    --color-text: #2c3e50;
+    --color-border: #bdc3c7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--color-text);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--color-card);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+}
+
+/* Sección de saldo */
+.saldo-section {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    color: white;
+}
+
+.saldo-section h1 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+.saldo-display {
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.saldo-display span {
+    display: inline-block;
+}
+
+/* Contenido principal */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+/* Panel de entrada */
+.entrada-gastos {
+    background: var(--color-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.entrada-gastos h2 {
+    margin-bottom: 25px;
+    color: var(--color-text);
+    font-size: 1.5rem;
+}
+
+.botones-section {
+    margin-bottom: 25px;
+}
+
+.botones-section h3 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #555;
+    font-weight: 600;
+}
+
+.botones-grupo {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-agregar {
+    background: var(--color-agregar);
+    color: white;
+}
+
+.btn-agregar:hover {
+    background: #229954;
+}
+
+.btn-restar {
+    background: var(--color-restar);
+    color: white;
+}
+
+.btn-restar:hover {
+    background: #c0392b;
+}
+
+.btn-personalizado-agregar,
+.btn-personalizado-restar {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-personalizado-agregar:hover,
+.btn-personalizado-restar:hover {
+    background: #2980b9;
+}
+
+.btn-aceptar {
+    background: #16a085;
+    color: white;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-aceptar:hover {
+    background: #138d75;
+}
+
+/* Sección de motivo */
+.motivo-section,
+.cantidad-personalizada-section {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.motivo-section label,
+.cantidad-personalizada-section label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+.motivo-section input,
+.cantidad-personalizada-section input {
+    padding: 12px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+    background: white;
+}
+
+.motivo-section input:focus,
+.cantidad-personalizada-section input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Panel de lista */
+.lista-gastos {
+    background: var(--color-background);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.lista-gastos h2 {
+    margin-bottom: 25px;
+    color: var(--color-text);
+    font-size: 1.5rem;
+}
+
+.gastos-lista {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.sin-gastos {
+    text-align: center;
+    color: #95a5a6;
+    font-size: 0.95rem;
+    padding: 20px;
+}
+
+/* Items de gastos */
+.gasto-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gasto-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(2px);
+}
+
+.gasto-item.ingreso {
+    border-left-color: var(--color-ingreso);
+}
+
+.gasto-item.ingreso .cantidad {
+    color: var(--color-ingreso);
+}
+
+.gasto-item.gasto {
+    border-left-color: var(--color-gasto);
+}
+
+.gasto-item.gasto .cantidad {
+    color: var(--color-gasto);
+}
+
+.gasto-info {
+    flex: 1;
+}
+
+.gasto-motivo {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--color-text);
+}
+
+.gasto-fecha {
+    font-size: 0.8rem;
+    color: #95a5a6;
+}
+
+.cantidad {
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-width: 80px;
+    text-align: right;
+}
+
+.cantidad::before {
+    content: '';
+}
+
+.gasto-item.ingreso .cantidad::before {
+    content: '+';
+}
+
+.gasto-item.gasto .cantidad::before {
+    content: '-';
+}
+
+/* Acciones en gastos */
+.gasto-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-eliminar {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    padding: 5px;
+}
+
+.btn-eliminar:hover {
+    transform: scale(1.2);
+}
+
+.btn-cambiar-grafica {
+    width: 100%;
+    margin-top: 10px;
+    background: #9b59b6;
+    color: white;
+}
+
+.btn-cambiar-grafica:hover {
+    background: #8e44ad;
+}
+
+/* Scrollbar personalizada */
+.gastos-lista::-webkit-scrollbar {
+    width: 8px;
+}
+
+.gastos-lista::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.gastos-lista::-webkit-scrollbar-thumb {
+    background: #bdc3c7;
+    border-radius: 10px;
+}
+
+.gastos-lista::-webkit-scrollbar-thumb:hover {
+    background: #95a5a6;
+}
+
+/* Gráfica */
+.grafica-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--color-border);
+}
+
+.grafica-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.grafica-canvas {
+    max-height: 250px;
+}
+
+.grafica-controles {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-zoom {
+    background: #34495e;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.btn-zoom:hover {
+    background: #2c3e50;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-grupo {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .saldo-display {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .botones-grupo {
+        grid-template-columns: 1fr;
+    }
+
+    .saldo-display {
+        font-size: 1.5rem;
+    }
+
+    .gasto-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cantidad {
+        text-align: left;
+        margin-top: 10px;
+    }
+}
